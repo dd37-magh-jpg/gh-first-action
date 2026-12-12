@@ -22,6 +22,10 @@ jobs:
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
+        name : to check error
+        run: |
+          echo "ref=${{ github.ref }} head_ref=${{ github.head_ref }} base_ref=${{ github.base_ref }}"
+          git ls-remote origin | head -n 40
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
